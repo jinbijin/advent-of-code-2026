@@ -1,6 +1,21 @@
 name = "advent-of-code-2026"
 version = "0.1.0"
+defaultTargets = [
+  "File",
+  "Solver",
+  "DustyShed",
+  "solve"
+]
+
+[[lean_lib]]
+name = "File"
+
+[[lean_lib]]
+name = "Solver"
+
+[[lean_lib]]
+name = "DustyShed"
 
 [[lean_exe]]
 name = "solve"
-root = "Solve"
+root = "Main"
