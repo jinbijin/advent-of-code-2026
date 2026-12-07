@@ -4,6 +4,8 @@ import Std.Data.HashMap.Basic
 import File.List
 public import Solver
 
+import FulminatingFarmland.NextWaypoint
+
 inductive WaypointColor where
 | red
 | orange
@@ -65,7 +67,7 @@ def readItem : File.List.ReadItem WaypointColor where
       throw <| IO.userError "unexpected eof"
 
 def addNextWaypointDistanceM (acc : Nat) (val : WaypointColor) : IO Nat :=
-  pure (((acc + 6 - val.toPosition) / 6) * 6 + val.toPosition)
+  pure <| FulminatingFarmland.NextWaypointResult.value <| FulminatingFarmland.nextWaypoint acc 6 val.toPosition (by simp)
 
 def incrementOptionalNat (x : Option Nat) : Option Nat :=
   match x with
