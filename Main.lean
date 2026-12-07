@@ -1,8 +1,10 @@
 import Solver
 import DustyShed
+import FulminatingFarmland
 
 inductive PuzzleType where
 | dustyShed
+| fulminatingFarmland
 
 inductive PuzzleType.ParseError where
 | invalidOption
@@ -13,10 +15,12 @@ instance : ToString PuzzleType.ParseError where
 def PuzzleType.dirName (puzzleType : PuzzleType) : String :=
   match puzzleType with
   | .dustyShed => "DustyShed"
+  | .fulminatingFarmland => "FulminatingFarmland"
 
 def PuzzleType.parse (value : String) : Except PuzzleType.ParseError PuzzleType :=
   match value with
   | "DustyShed" => .ok .dustyShed
+  | "FulminatingFarmland" => .ok .fulminatingFarmland
   | _ => .error .invalidOption
 
 inductive PuzzlePart where
@@ -48,6 +52,8 @@ def CliConfig.getSolver (config : CliConfig) : Solver :=
   match (config.puzzle, config.part) with
   | (.dustyShed, .first) => DustyShed.first
   | (.dustyShed, .second) => DustyShed.second
+  | (.fulminatingFarmland, .first) => FulminatingFarmland.first
+  | (.fulminatingFarmland, .second) => FulminatingFarmland.second
 
 inductive CliConfig.ParseError where
   | invalidPuzzleType (_ : PuzzleType.ParseError)

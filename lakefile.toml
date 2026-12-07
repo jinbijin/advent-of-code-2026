@@ -4,18 +4,25 @@ defaultTargets = [
   "File",
   "Solver",
   "DustyShed",
+  "FulminatingFarmland",
   "solve"
 ]
 
+# Framework
 [[lean_lib]]
 name = "File"
 
 [[lean_lib]]
 name = "Solver"
 
+# Puzzles
 [[lean_lib]]
 name = "DustyShed"
 
+[[lean_lib]]
+name = "FulminatingFarmland"
+
+# Solver
 [[lean_exe]]
 name = "solve"
 root = "Main"
